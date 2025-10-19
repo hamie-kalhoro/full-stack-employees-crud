@@ -1,0 +1,223 @@
+.app-navbar {
+    /* theme variables */
+    --nav-accent-primary: #ffd300; /* vivid yellow accent */
+    --nav-accent-secondary: #ffb400; /* warm yellow */
+    --nav-gradient: linear-gradient(90deg,var(--nav-accent-primary),var(--nav-accent-secondary));
+    --nav-text: #fff;
+    --nav-muted: rgba(255,255,255,0.85);
+    background: #000000; /* solid black like Codecademy */
+    min-height: 84px; /* taller navbar */
+    padding: 1.1rem 1.25rem; /* increase vertical padding */
+    box-shadow: none; /* remove strong bottom shadow */
+    border-bottom: none; /* remove bottom border */
+    font-family: "Graphik", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    transition: background 220ms ease, box-shadow 220ms ease;
+    /* pin the existing navbar to the top of the viewport */
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    /* ensure the navbar renders above glows and cards */
+    z-index: 2147483647;
+}
+
+.app-navbar .container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--nav-text);
+    text-decoration: none;
+}
+
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--nav-gradient);
+    color: white;
+    font-weight: 800;
+    font-size: 0.98rem;
+    box-shadow: 0 8px 22px rgba(124,58,237,0.18);
+    transform: translateZ(0);
+}
+
+.brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 40px;
+    margin-right: 0.6rem;
+}
+
+/* header dots removed as requested */
+
+.brand-text {
+    font-weight: 700;
+    color: var(--nav-text);
+    font-size: 1.2rem; /* slightly smaller for a professional balance */
+    letter-spacing: 0.3px;
+    line-height: 1.05;
+    white-space: nowrap;
+}
+
+.brand:hover .brand-text {
+    color: var(--nav-accent-primary);
+    text-decoration: none;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-links li {
+    display: inline-block;
+}
+
+
+.nav-link {
+    color: var(--nav-muted) !important;
+    padding: 0.5rem 0.85rem;
+    border-radius: 10px;
+    transition: transform 180ms ease, color 180ms ease, background 180ms ease;
+    position: relative;
+}
+
+.nav-link:hover {
+    color: var(--nav-accent-primary) !important;
+    /* no movement on hover */
+    transform: none;
+    text-shadow: none;
+}
+
+.nav-link:focus-visible {
+    outline: 3px solid rgba(6,182,212,0.14);
+    outline-offset: 3px;
+}
+
+.nav-link.active {
+    color: var(--nav-accent-primary) !important; /* active text uses accent color */
+    background: transparent; /* remove rounded selection background */
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: -6px;
+    height: 6px;
+    border-radius: 6px;
+    background: var(--nav-accent-primary);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+    transition: all 180ms ease;
+}
+
+.nav-link:focus-visible:not(.active) {
+    outline: 3px solid rgba(0,150,255,0.18);
+    outline-offset: 2px;
+}
+
+/* thin yellow bottom line effect */
+
+
+@media (max-width: 992px) {
+    .brand-text {
+        display: none; /* hide full brand text on smaller screens */
+    }
+    .nav-links {
+        width: 100%;
+        gap: 0;
+        flex-direction: column;
+        padding-top: 0.6rem;
+    }
+    .nav-link {
+        width: 100%;
+        padding: 0.6rem 0.75rem;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    .app-navbar {
+        --nav-bg: linear-gradient(120deg, rgba(255,255,255,0.9), rgba(245,249,255,0.9));
+        color: #0b0b0b;
+        border-bottom: 1px solid rgba(11,22,28,0.04);
+        box-shadow: 0 6px 22px rgba(2,6,23,0.06);
+    }
+    .brand-text {
+        color: #0b0b0b !important;
+    }
+    .nav-link {
+        color: rgba(11,11,11,0.7) !important;
+    }
+}
+
+    /* nav actions removed per request */
+
+/* small decorative animation for brand icon (no movement) */
+.brand-icon {
+    transition: box-shadow 320ms ease;
+}
+.brand:hover .brand-icon {
+    box-shadow: 0 10px 30px rgba(124,58,237,0.06);
+}
+
+/* Final defensive override to ensure the existing navbar remains pinned and visible. */
+html .app-navbar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 2147483647 !important;
+}
+
+/* When the page is scrolled add a darker background for legibility */
+.app-navbar.scrolled {
+    background: #10162F; /* requested scrolled background */
+    box-shadow: 0 6px 22px rgba(2,6,23,0.28);
+}
+
+/* bottom accent line that appears only when scrolled */
+.app-navbar.scrolled::after{
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px; /* thin accent line */
+    background: linear-gradient(90deg, var(--nav-accent-primary), #67C4FF, #DC5879);
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 220ms ease, transform 220ms ease;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+/* keep it hidden when not scrolled (defensive) */
+.app-navbar::after{
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--nav-accent-primary), #67C4FF, #DC5879);
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 220ms ease, transform 220ms ease;
+    pointer-events: none;
+}

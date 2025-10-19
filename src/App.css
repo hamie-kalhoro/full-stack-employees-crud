@@ -1,5 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap');
+
 .App {
   text-align: center;
+}
+
+/* Ensure the page background is solid black and full-height */
+html, body, #root {
+  height: 100%;
+  /* full-page black with subtle dotted grid (tightened spacing and brighter dots) */
+  background: radial-gradient(rgba(255,255,255,0.16) 0.9px, transparent 0.9px), #000000;
+  background-size: 8px 8px;
+}
+
+:root {
+  --navbar-height: 84px;
+  /* fancy display font used for large headings in the app (fallbacks included) */
+  --fancy-font: 'Poppins', 'JetBrains Mono', 'Space Mono', sans-serif;
+  /* monospace family for subtitles and code-like labels */
+  --mono-font: 'JetBrains Mono', 'Courier New', monospace;
+
+  /* Grotesk (HK Grotesk) - self-host placeholders. Place WOFF2 files at /public/fonts/ */
+  --grotesk-font: 'HK Grotesk', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* HK Grotesk (self-host) - add your WOFF2 files into public/fonts/ with these names:
+   HKGrotesk-Regular.woff2 and HKGrotesk-Bold.woff2
+*/
+/* HK Grotesk @font-face placeholders.
+   The project tried to load /fonts/HKGrotesk-*.woff2 but the files were not present which causes the dev build to fail.
+   If you have licensed WOFF2 files, place them in `public/fonts/` with the names below and uncomment the url() src lines.
+*/
+@font-face{
+  font-family: 'HK Grotesk';
+  /* src: url('/fonts/HKGrotesk-Regular.woff2') format('woff2'); */
+  /* Fallback to any locally installed copy if available so the build doesn't break. */
+  src: local('HK Grotesk'), local('HK Grotesk Regular');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face{
+  font-family: 'HK Grotesk';
+  /* src: url('/fonts/HKGrotesk-Bold.woff2') format('woff2'); */
+  src: local('HK Grotesk Bold'), local('HK Grotesk Bold');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* make room for the fixed navbar so content scrolls underneath it */
+body {
+  padding-top: var(--navbar-height);
 }
 
 .App-logo {
@@ -14,14 +66,9 @@
 }
 
 .App-header {
-  background-color: #282c34;
+  background: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.02), transparent 20%), linear-gradient(180deg,#07111a 0%, #031021 60%);
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  color: #fff;
 }
 
 .App-link {
@@ -35,4 +82,62 @@
   to {
     transform: rotate(360deg);
   }
+}
+
+/* dotted grid background for hero area */
+.hero-dots {
+  background: transparent; /* dots are provided globally on the document root */
+}
+
+.main-hero {
+  /* main hero acts as a full-width band below the navbar; content inside is constrained by .page-center */
+  display: block;
+  padding: 48px 0; /* vertical spacing only; horizontal gaps handled by .page-center */
+}
+
+.page-center {
+  /* keep content centered but leave 10% gap on both sides (except navbar) */
+  width: 100%;
+  padding: 0 10%;
+  box-sizing: border-box;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: center;
+  /* ensure page-center does not affect the navbar which sits above it */
+}
+
+/* When using react-bootstrap .container inside our centered page, remove its default horizontal padding
+   so content aligns with the 10% side gaps. Keep vertical spacing intact. */
+.page-center .container {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .page-center { padding: 0 12px; }
+}
+
+@media (max-width: 900px) {
+  .page-center {
+    grid-template-columns: 1fr;
+    padding: 0 12px; /* small screens use fixed padding */
+  }
+}
+
+.main-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 18px;
+  padding: 36px;
+  box-shadow: 0 20px 60px rgba(2,6,23,0.5);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.brand-boxed {
+  border: 3px solid #fff;
+  padding: 6px 10px;
+  border-radius: 3px;
+  display: inline-block;
 }

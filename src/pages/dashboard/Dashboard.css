@@ -1,0 +1,436 @@
+/* Dashboard page styles to match the Add Employee card look */
+.dashboard-page {
+  display: flex;
+  justify-content: center;
+  padding: 28px 0 80px 0;
+  background: transparent;
+}
+
+/* Ensure the dashboard page spans the full centered grid area so the card isn't forced to the left */
+.page-center > .dashboard-page {
+  grid-column: 1 / -1 !important;
+  justify-self: center !important;
+  width: 100%;
+}
+
+.dashboard-card {
+  width: 100%;
+  max-width: 1400px; /* wider card so action buttons have room */
+  margin: 28px auto; /* center horizontally */
+  position: relative;
+  border-radius: 18px;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+/* add the same outer rim + glow used on Add Employee (PostUser) card */
+.dashboard-card{
+  overflow: visible; /* allow glow to escape */
+  z-index: 4;
+  box-shadow: 0 0 22px rgba(255,215,0,0.36), 0 0 56px rgba(255,205,0,0.20);
+  /* animate the card shadow through the theme colors (20s full cycle, 4 colors @ 5s each) */
+  animation: cardShadow 20s linear infinite;
+}
+
+.dashboard-card::before{
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-sizing: border-box;
+  border: 3px solid #FFD300;
+  z-index: 6;
+  filter: drop-shadow(0 6px 18px rgba(255,200,0,0.18));
+  /* animate the rim color */
+  animation: rimColor 20s linear infinite;
+}
+
+.dashboard-card::after{
+  content: '';
+  position: absolute;
+  inset: -56px;
+  border-radius: calc(18px + 56px);
+  pointer-events: none;
+  z-index: 2;
+  /* use two side-focused glows (left + right) to avoid a bright center/top-bottom halo */
+  background:
+    radial-gradient(circle at 12% 52%, rgba(255,215,0,0.36) 0%, rgba(255,215,0,0.26) 10%, rgba(255,215,0,0.12) 24%, rgba(255,215,0,0.04) 40%, transparent 68%),
+    radial-gradient(circle at 88% 52%, rgba(255,215,0,0.36) 0%, rgba(255,215,0,0.26) 10%, rgba(255,215,0,0.12) 24%, rgba(255,215,0,0.04) 40%, transparent 68%);
+  /* slightly smaller blur so top/bottom glow is less pronounced */
+  filter: blur(12px);
+  /* mask the vertical center a bit so the top/bottom halo diminishes further */
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.6) 8%, rgba(0,0,0,0.85) 24%, rgba(0,0,0,0.85) 76%, rgba(0,0,0,0.6) 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.6) 8%, rgba(0,0,0,0.85) 24%, rgba(0,0,0,0.85) 76%, rgba(0,0,0,0.6) 92%, transparent 100%);
+  /* animate the glow gradient */
+  animation: glowColor 20s linear infinite;
+}
+
+/* Keyframes for cycling rim, glow and shadow through four colors every 5 seconds */
+@keyframes rimColor {
+  0%   { border-color: #FFE712; }
+ 25%   { border-color: #AEE938; }
+ 50%   { border-color: #67C4FF; }
+ 75%   { border-color: #DC5879; }
+}
+
+@keyframes cardShadow {
+  0% {
+    box-shadow: 0 0 22px rgba(255,231,18,0.36), 0 0 56px rgba(255,205,0,0.20);
+  }
+ 25% {
+    box-shadow: 0 0 22px rgba(174,233,56,0.36), 0 0 56px rgba(174,233,56,0.20);
+  }
+ 50% {
+    box-shadow: 0 0 22px rgba(103,196,255,0.36), 0 0 56px rgba(103,196,255,0.20);
+  }
+ 75% {
+    box-shadow: 0 0 22px rgba(220,88,121,0.36), 0 0 56px rgba(220,88,121,0.20);
+  }
+ 100% {
+    box-shadow: 0 0 22px rgba(255,231,18,0.36), 0 0 56px rgba(255,205,0,0.20);
+  }
+}
+
+@keyframes glowColor {
+  /* same color stops but drawn as two side-focused radial gradients so center isn't bright */
+  0% {
+    background:
+      radial-gradient(circle at 12% 50%, rgba(255,231,18,0.42) 0%, rgba(255,231,18,0.28) 12%, rgba(255,231,18,0.14) 28%, rgba(255,231,18,0.06) 44%, transparent 72%),
+      radial-gradient(circle at 88% 50%, rgba(255,231,18,0.42) 0%, rgba(255,231,18,0.28) 12%, rgba(255,231,18,0.14) 28%, rgba(255,231,18,0.06) 44%, transparent 72%);
+  }
+  25% {
+    background:
+      radial-gradient(circle at 12% 50%, rgba(174,233,56,0.42) 0%, rgba(174,233,56,0.28) 12%, rgba(174,233,56,0.14) 28%, rgba(174,233,56,0.06) 44%, transparent 72%),
+      radial-gradient(circle at 88% 50%, rgba(174,233,56,0.42) 0%, rgba(174,233,56,0.28) 12%, rgba(174,233,56,0.14) 28%, rgba(174,233,56,0.06) 44%, transparent 72%);
+  }
+  50% {
+    background:
+      radial-gradient(circle at 12% 50%, rgba(103,196,255,0.42) 0%, rgba(103,196,255,0.28) 12%, rgba(103,196,255,0.14) 28%, rgba(103,196,255,0.06) 44%, transparent 72%),
+      radial-gradient(circle at 88% 50%, rgba(103,196,255,0.42) 0%, rgba(103,196,255,0.28) 12%, rgba(103,196,255,0.14) 28%, rgba(103,196,255,0.06) 44%, transparent 72%);
+  }
+  75% {
+    background:
+      radial-gradient(circle at 12% 50%, rgba(220,88,121,0.42) 0%, rgba(220,88,121,0.28) 12%, rgba(220,88,121,0.14) 28%, rgba(220,88,121,0.06) 44%, transparent 72%),
+      radial-gradient(circle at 88% 50%, rgba(220,88,121,0.42) 0%, rgba(220,88,121,0.28) 12%, rgba(220,88,121,0.14) 28%, rgba(220,88,121,0.06) 44%, transparent 72%);
+  }
+  100% {
+    background:
+      radial-gradient(circle at 12% 50%, rgba(255,231,18,0.42) 0%, rgba(255,231,18,0.28) 12%, rgba(255,231,18,0.14) 28%, rgba(255,231,18,0.06) 44%, transparent 72%),
+      radial-gradient(circle at 88% 50%, rgba(255,231,18,0.42) 0%, rgba(255,231,18,0.28) 12%, rgba(255,231,18,0.14) 28%, rgba(255,231,18,0.06) 44%, transparent 72%);
+  }
+}
+
+.dashboard-card::before{
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-sizing: border-box;
+  border: 3px solid #FFD300;
+  z-index: 6;
+}
+
+.dashboard-card::after{
+  content: '';
+  position: absolute;
+  inset: -48px;
+  border-radius: calc(18px + 48px);
+  pointer-events: none;
+  /* subdued static fallback glow focusing on left and right sides */
+  background:
+    radial-gradient(circle at 12% 52%, rgba(255,215,0,0.28) 0%, rgba(255,205,0,0.16) 10%, rgba(255,205,0,0.04) 24%, transparent 68%),
+    radial-gradient(circle at 88% 52%, rgba(255,215,0,0.28) 0%, rgba(255,205,0,0.16) 10%, rgba(255,205,0,0.04) 24%, transparent 68%);
+  filter: blur(10px);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.6) 6%, rgba(0,0,0,0.85) 22%, rgba(0,0,0,0.85) 78%, rgba(0,0,0,0.6) 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.6) 6%, rgba(0,0,0,0.85) 22%, rgba(0,0,0,0.85) 78%, rgba(0,0,0,0.6) 94%, transparent 100%);
+  z-index: 2;
+}
+
+.dashboard-card-inner{
+  position: relative;
+  z-index: 3;
+  background: #0A0D1C;
+  border-radius: 12px;
+  padding: 40px 40px; /* slightly more horizontal padding for breathing room */
+  display: flex;
+  flex-direction: column;
+  align-items: stretch; /* let table use full width */
+}
+
+.dashboard-title{
+  font-size: 48px;
+  color: #fff;
+  text-align: center;
+  font-weight: 800;
+  margin-bottom: 18px;
+  font-family: var(--fancy-font), 'Suisse', 'Apercu', var(--ui-font) !important;
+  letter-spacing: 0.12em;
+  text-transform: none;
+  line-height: 1.02;
+  /* subtle engraved shadow to match the inspiration images */
+  text-shadow: 0 2px 0 rgba(0,0,0,0.65), 0 8px 32px rgba(0,0,0,0.6);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* table tweaks to match PostUser styling */
+.dashboard-card-inner table{
+  background: transparent;
+  color: #fff;
+  width: 100%; /* fill the card width */
+  margin: 0; /* use full width */
+  table-layout: fixed; /* fixed layout so our column widths are respected */
+}
+
+.dashboard-card-inner .table-responsive {
+  width: 100%;
+}
+
+/* header row: keep minimal header labels, no heavy boxes */
+.dashboard-card-inner table thead th{
+  background: transparent;
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 10px 20px 8px 20px;
+  font-family: var(--grotesk-font);
+  letter-spacing: 0.06em;
+}
+
+/* Remove Bootstrap table borders that were still visible */
+.dashboard-card-inner .table,
+.dashboard-card-inner .table th,
+.dashboard-card-inner .table td,
+.dashboard-card-inner .table thead th,
+.dashboard-card-inner .table tbody td {
+  border: none !important;
+}
+
+/* remove horizontal rules from thead/tbody introduced by .table */
+.dashboard-card-inner .table thead th + th,
+.dashboard-card-inner .table tbody td + td {
+  border-left: none !important;
+}
+
+.dashboard-card-inner table tbody td{
+  background: transparent; /* we use a pseudo-card background per cell */
+  color: #fff;
+  padding: 0; /* padding is provided inside the cell content wrapper */
+  vertical-align: middle;
+  word-break: break-word;
+}
+
+/* Use monospace (JetBrains Mono) for table data to improve alignment/readability */
+.dashboard-card-inner table tbody td,
+.dashboard-card-inner table tbody td > div.row-cell {
+  font-family: var(--mono-font);
+  letter-spacing: 0.02em;
+}
+
+/* Create card-like blocks for each row by using an inner wrapper */
+.dashboard-card-inner table tbody tr{
+  display: table-row;
+}
+
+.dashboard-card-inner table tbody tr td{
+  position: relative;
+}
+
+.dashboard-card-inner table tbody tr td > div.row-cell{
+  background: rgba(255,255,255,0.02);
+  margin: 8px 8px; /* slightly tighter gutters */
+  padding: 10px 10px; /* slightly reduced padding to save horizontal space */
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  gap: 8px; /* smaller gap between items */
+  overflow: hidden;
+}
+
+/* Row-level hover effect */
+.dashboard-card-inner table tbody tr:hover td > div.row-cell{
+  background: rgba(255,215,0,0.04);
+}
+
+/* Layout fixes for editing rows */
+.dashboard-card-inner table tbody tr.editing td > div.row-cell{
+  /* editing layout is already flex; ensure inputs can shrink */
+  display: flex;
+  gap: 8px; /* tighten gap during edit to save space */
+  align-items: center;
+}
+
+/* Ensure inputs shrink and don't force vertical stacking */
+.dashboard-card-inner table tbody tr.editing td > div.row-cell input{
+  flex: 1 1 auto;
+  min-width: 48px; /* allow aggressive shrinking in edit mode */
+  max-width: 100%;
+}
+
+/* Action column sizing to keep buttons inside card */
+.dashboard-card-inner table thead th:nth-child(1){ width: 18%; }
+.dashboard-card-inner table thead th:nth-child(2){ width: 26%; }
+.dashboard-card-inner table thead th:nth-child(3){ width: 18%; }
+.dashboard-card-inner table thead th:nth-child(4){ width: 18%; }
+.dashboard-card-inner table thead th:nth-child(5){ width: 220px; }
+.dashboard-card-inner table thead th:nth-child(5),
+.dashboard-card-inner table tbody td:nth-child(5){
+  width: 20px; /* generous room for action buttons */
+  text-align: center;
+}
+
+/* Ensure action cell contents don't wrap and remain visible */
+.dashboard-card-inner table tbody td:nth-child(5) > div.row-cell{
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+/* Prevent action buttons from stacking vertically */
+.dashboard-card-inner .row-cell .btn-action{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+  white-space: nowrap; /* prevent label wrapping */
+}
+
+/* Avoid overflow: ensure the pseudo-card doesn't exceed cell */
+.dashboard-card-inner table tbody tr td > div.row-cell{
+  box-sizing: border-box;
+  max-width: calc(100% - 24px);
+}
+
+/* Fancy action buttons */
+.dashboard-card-inner .btn-action {
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 700;
+  text-transform: none;
+}
+
+.dashboard-card-inner .btn-update {
+  background: rgba(255,255,255,0.04);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Update button hover: blue accent matching animated theme */
+.dashboard-card-inner .btn-update:hover,
+.dashboard-card-inner .btn-update:focus{
+  background: linear-gradient(180deg,#67C4FF,#3aa0ff);
+  color: #071033;
+  border-color: rgba(103,196,255,0.9);
+  box-shadow: 0 10px 28px rgba(103,196,255,0.12);
+  transform: translateY(-1px);
+  transition: background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.dashboard-card-inner .btn-delete {
+  background: transparent;
+  color: #ff9aa2;
+  border: 1px solid rgba(255,80,100,0.16);
+}
+
+/* stronger red hover and focus for delete to ensure clarity */
+.dashboard-card-inner .btn-delete:hover,
+.dashboard-card-inner .btn-delete:focus{
+  background: linear-gradient(180deg,#ff4d4f,#e53935);
+  color: #fff;
+  border-color: rgba(239, 58, 55, 0.9);
+  box-shadow: 0 10px 28px rgba(229,57,53,0.18);
+  transform: translateY(-1px);
+  transition: background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+/* Gold CTA for save */
+.dashboard-card-inner .btn-save {
+  background: linear-gradient(180deg,#ffd300,#f2c200);
+  color: #071033;
+  border: none;
+  box-shadow: 0 10px 24px rgba(255,180,0,0.12);
+}
+
+/* Make Save hover/focus use the requested color #FFE712 with subtle shadow */
+.dashboard-card-inner .btn-save:hover,
+.dashboard-card-inner .btn-save:focus{
+  background: #FFE712; /* requested solid color on hover */
+  color: #071033;
+  box-shadow: 0 12px 32px rgba(255,231,18,0.18);
+  transform: translateY(-1px);
+  transition: background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+/* smaller icon-style buttons for actions */
+.dashboard-card-inner .btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 8px;
+}
+
+/* style action buttons to match site theme */
+.dashboard-card-inner .btn {
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-weight: 600;
+}
+
+.dashboard-card-inner .btn-outline-secondary{
+  color: #fff;
+  background: rgba(255,255,255,0.03);
+
+/* Delete hover: make the delete button turn red on hover */
+.dashboard-card-inner .btn-delete:hover,
+.dashboard-card-inner .btn-delete:focus {
+  background: linear-gradient(180deg,#ff6b6b,#e74c3c);
+  color: #fff;
+  border-color: rgba(231,76,60,0.9);
+  box-shadow: 0 8px 20px rgba(231,76,60,0.12);
+}
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.dashboard-card-inner .btn-outline-danger{
+  color: #ffd0d6;
+  background: rgba(0,0,0,0.0);
+
+/* When the row is in editing mode the Save button should appear green */
+.dashboard-card-inner table tbody tr.editing .btn-save {
+  background: linear-gradient(180deg,#34d399,#10b981); /* green gradient */
+  color: #04291a;
+  box-shadow: 0 10px 28px rgba(16,185,129,0.12);
+}
+  border: 1px solid rgba(255,80,100,0.24);
+}
+
+/* inputs when editing */
+.dashboard-card-inner input[type="text"],
+.dashboard-card-inner input[type="email"],
+.dashboard-card-inner input[type="tel"]{
+  background: rgba(255,255,255,0.98); /* switch to white inputs for legibility inside dark cards */
+  color: #071033;
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 8px 10px;
+  border-radius: 6px;
+  min-width: 88px; /* smaller min width so fields can shrink when needed */
+}
+
+/* responsive: allow horizontal scrolling on very small viewports */
+.dashboard-card-inner .table-responsive {
+  overflow-x: auto;
+  width: 100%;
+}
+
+@media (max-width: 900px){
+  .dashboard-card{ margin: 8px; }
+  .dashboard-title{ font-size: 32px; }
+}
+.dashboard-card-inner table td, .dashboard-card-inner table th{
+  vertical-align: middle;
+}

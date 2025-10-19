@@ -1,0 +1,376 @@
+.post-user-page {
+    min-height: calc(100vh - 64px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 48px 0; /* horizontal padding removed so outer container controls side gaps */
+    /* keep the page background transparent so the app background and glow show through */
+    background: transparent;
+    width: 100%;
+}
+
+/* Ensure that when the page is rendered inside the `.page-center` grid it centers properly. */
+.page-center > .post-user-page {
+    grid-column: 1 / -1 !important;
+    justify-self: center !important;
+    width: 100%;
+}
+
+/* Center any tables rendered inside the page-center so Dashboard table aligns under the heading */
+.page-center table {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: auto !important; /* let table size to its content unless overridden */
+}
+
+/* Make the card itself centered and constrained */
+.post-user-container,
+.post-card {
+    margin-left: auto;
+    margin-right: auto;
+    /* allow outer glow to escape without being clipped */
+    overflow: visible;
+}
+
+/* thin solid rim around the GlowingCard used on this page */
+.post-card{
+    position: relative; /* ensure pseudo-element aligns to the card */
+}
+.post-card{
+    /* outer glow using box-shadow so it reliably shows on every side */
+    z-index: 4; /* place above page background but below rim (::before has z-index 6) */
+    box-shadow: 0 0 22px rgba(255,215,0,0.36), 0 0 56px rgba(255,205,0,0.20);
+    /* animate the card shadow through the theme colors (20s full cycle, 4 colors @ 5s each) */
+    animation: cardShadow 20s linear infinite;
+}
+.post-card::before{
+    content: '';
+    position: absolute;
+    inset: 0; /* cover the full card edge */
+    border-radius: inherit;
+    pointer-events: none;
+    box-sizing: border-box;
+    border: 3px solid #FFD300; /* small thickness, solid gold */
+    z-index: 6; /* render above inner content so the rim is visible around all sides */
+    filter: drop-shadow(0 6px 18px rgba(255,200,0,0.18));
+    /* animate the rim color */
+    animation: rimColor 20s linear infinite;
+}
+
+/* soft outer glow that fades outward from the card edge */
+.post-card::after{
+    content: '';
+    position: absolute;
+    /* extend beyond the card so the glow can fade outward */
+    inset: -56px;
+    border-radius: calc(var(--card-radius, 18px) + 56px);
+    pointer-events: none;
+    z-index: 2; /* behind the rim and content */
+    background: radial-gradient(circle at 50% 50%, rgba(255,215,0,0.42) 0%, rgba(255,215,0,0.28) 18%, rgba(255,215,0,0.14) 38%, rgba(255,215,0,0.06) 58%, transparent 84%);
+    filter: blur(22px);
+    /* animate the glow gradient */
+    animation: glowColor 20s linear infinite;
+}
+
+.post-user-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto; /* center inside .page-center/grid */
+}
+
+:root {
+    /* allow overriding the glow color in one place if desired */
+    --gold: #FFD700;
+    --ui-font: "Apercu", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.post-card-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 36px;
+    align-items: start;
+    /* inner card color updated to requested tone */
+    background: #0A0D1C;
+    border-radius: 12px; /* slightly smaller than the outer card radius so inner content doesn't overlap the solid border */
+    padding: 28px; /* more breathing room inside the card */
+    /* remove inset highlight and inner border — single border comes from GlowingCard */
+    box-shadow: none;
+    border: none;
+    position: relative;
+    overflow: visible;
+    z-index: 3; /* sit above the glow pseudo elements */
+    font-family: var(--ui-font);
+}
+
+/* outer glow layer: separate pseudo-element so the border edge remains crisp */
+/* post-card-inner glow removed — glow is provided by GlowingCard to keep single source */
+
+.post-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    /* make the visual area look like a card */
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.008));
+    border-radius: 12px;
+    min-height: 260px;
+    width: 100%;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.6);
+}
+
+.illustration { width: 100%; height: auto; max-width: 260px }
+.post-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* center headings and form */
+}
+
+.post-form h1 {
+    margin: 0 0 6px 0;
+    font-size: 48px;
+    line-height: 1.05;
+    color: #ffffff;
+    font-weight: 800;
+    text-align: left;
+    font-family: var(--fancy-font), 'Suisse', 'Apercu', var(--ui-font);
+    letter-spacing: 0.10em;
+    text-shadow: 0 2px 0 rgba(0,0,0,0.55);
+    -webkit-font-smoothing: antialiased;
+}
+
+.post-form .subtitle {
+    margin: 0 0 18px 0;
+    color: rgba(255,255,255,0.86);
+    font-size: 18px;
+    text-align: left;
+}
+
+.post-form .subtitle {
+    font-family: var(--mono-font);
+    letter-spacing: 0.08em;
+    opacity: 0.9;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 12px;
+    width: 100%;
+    max-width: 680px; /* slightly wider inputs */
+}
+
+.form-group { grid-column: span 2; }
+.form-group .label { display:block; color: rgba(255,255,255,0.78); margin-bottom:8px; font-size:13px }
+.form-group .label { font-family: var(--grotesk-font); letter-spacing: 0.04em; font-weight: 600; }
+.form-input { padding:14px 16px; border-radius:10px; border:1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); color: #fff; width: 100%; box-sizing: border-box; font-size:15px }
+.form-input::placeholder { color: rgba(255,255,255,0.42) }
+
+/* focus state */
+.form-input:focus{ outline: none; box-shadow: 0 0 0 4px rgba(255,215,0,0.08); border-color: rgba(255,215,0,0.9); }
+
+.form-actions { grid-column: span 2; margin-top: 18px; width: 100%; }
+.form-actions { display:flex; align-items:center; gap:24px; }
+
+.btn-cta {
+    display:inline-block;
+    width: 100%;
+    padding: 18px 20px;
+    border-radius: 10px;
+    text-align:center;
+    background: linear-gradient(180deg,#ffd300,#f2c200);
+    color:#071033;
+    font-weight:800;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 14px 36px rgba(255,180,0,0.16);
+    font-size: 20px;
+}
+
+.btn-cta[disabled],
+.btn-cta.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.form-error {
+    margin-top: 8px;
+    color: #ffb3b3;
+    background: rgba(255,180,180,0.03);
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,100,100,0.08);
+    font-size: 13px;
+}
+
+.btn-spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(7,20,51,0.15);
+    border-top-color: rgba(7,20,51,0.6);
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+    animation: spin 0.9s linear infinite;
+}
+
+.photo-input { display:flex; gap:12px; align-items:center }
+.photo-file-input { min-width: 180px }
+.photo-preview { width:72px; height:72px; object-fit:cover; border-radius:10px; border:1px solid rgba(255,255,255,0.06) }
+.photo-placeholder { color: rgba(255,255,255,0.45); padding: 10px 12px; border-radius:8px; background: rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.03) }
+
+.photo-card { display:flex; align-items:center; gap:16px; padding: 14px; background: rgba(255,255,255,0.02); border-radius:12px; width:100%; justify-content:space-between; position:relative; }
+.photo-large { width:120px; height:120px; object-fit:cover; border-radius:12px; border:1px solid rgba(255,255,255,0.04) }
+.photo-card-text { color: rgba(255,255,255,0.8) }
+.photo-title { font-weight:700; color:#fff; font-size:16px }
+.photo-sub { font-size:12px; color: rgba(255,255,255,0.55) }
+
+/* Place the choose-file control to the right edge of the photo card */
+.post-form .photo-input { width: 100%; display:flex; align-items:center; gap:12px; }
+.post-form .photo-input .photo-preview, .post-form .photo-input .photo-placeholder { order: 1; }
+.post-form .photo-input .photo-file-input { order: 2; margin-left: auto; }
+
+/* Position the small photo detail text at the lower-right of the visual card */
+.photo-card .photo-sub { position: absolute; right: 14px; bottom: 10px; color: rgba(255,255,255,0.86); font-family: var(--mono-font); }
+
+/* On small screens stack vertically and keep choose file under the photo */
+@media (max-width: 640px) {
+    .photo-card { flex-direction: column; align-items: center; gap: 12px; }
+    .post-form .photo-input .photo-file-input { margin-left: 0; order: 3; }
+    .photo-card .photo-sub { position: static; margin-top: 6px; }
+}
+
+/* position file input to top-right inside the form area by floating it visually */
+.post-form .photo-input { justify-content: flex-end }
+.post-form .photo-input .photo-file-input { order: 2 }
+.post-form .photo-input .photo-preview, .post-form .photo-input .photo-placeholder { order: 1 }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.phone-input {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.phone-select {
+    min-width: 160px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.04);
+    color: rgba(255,255,255,0.85);
+    padding: 0.55rem 0.6rem;
+    border-radius: 8px;
+    appearance: none;
+}
+
+.phone-prefix {
+    min-width: 56px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.04);
+    color: #fff;
+    padding: 0.65rem 0.6rem;
+    border-radius: 8px 0 0 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+.phone-local { flex: 1 }
+
+/* Make sure typed phone digits are visible and caret is accent colored */
+.post-user-page .post-form .phone-input .form-input.phone-local,
+.post-user-page .post-form .phone-input input[type="tel"],
+.post-user-page .post-form .phone-input .phone-local {
+    color: #071033 !important; /* dark text on white */
+    caret-color: #ffd300 !important;
+    min-width: 0; /* allow flex to shrink correctly */
+    font-size: 14px;
+    line-height: 1.3;
+    padding: 10px 12px;
+    background: #ffffff;
+    border: 1px solid rgba(7,20,51,0.08);
+    z-index: 2; /* ensure input sits above neighboring elements if any overlap occurs */
+    border-radius: 0 8px 8px 0; /* rounded right side only */
+}
+
+/* ensure the prefix and input appear connected */
+.post-user-page .post-form .phone-input .phone-prefix {
+    border-right: none;
+}
+
+/* ensure the select doesn't cover the input (kept for future variants) */
+.post-user-page .post-form .phone-input .phone-select {
+    z-index: 1;
+}
+
+/* placeholder color for the white input */
+.post-user-page .post-form .phone-input .form-input.phone-local::placeholder {
+    color: rgba(7,20,51,0.4);
+}
+
+/* For better contrast on autofill in some browsers */
+.form-input:-webkit-autofill,
+.form-input:-webkit-autofill:hover,
+.form-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #fff !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+@media (max-width: 900px) {
+    .post-card { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group { grid-column: auto }
+}
+
+/* ensure the visual and form stack nicely and center on smaller screens */
+@media (max-width: 640px) {
+    .post-card { padding: 18px; }
+    .post-form { align-items: stretch; }
+    .post-form h1 { font-size: 28px; }
+}
+
+/* Keyframes to match Dashboard card color cycle */
+@keyframes rimColor {
+    0%   { border-color: #FFE712; }
+ 25%   { border-color: #AEE938; }
+ 50%   { border-color: #67C4FF; }
+ 75%   { border-color: #DC5879; }
+}
+
+@keyframes cardShadow {
+    0% {
+        box-shadow: 0 0 22px rgba(255,231,18,0.36), 0 0 56px rgba(255,205,0,0.20);
+    }
+ 25% {
+        box-shadow: 0 0 22px rgba(174,233,56,0.36), 0 0 56px rgba(174,233,56,0.20);
+    }
+ 50% {
+        box-shadow: 0 0 22px rgba(103,196,255,0.36), 0 0 56px rgba(103,196,255,0.20);
+    }
+ 75% {
+        box-shadow: 0 0 22px rgba(220,88,121,0.36), 0 0 56px rgba(220,88,121,0.20);
+    }
+ 100% {
+        box-shadow: 0 0 22px rgba(255,231,18,0.36), 0 0 56px rgba(255,205,0,0.20);
+    }
+}
+
+@keyframes glowColor {
+    0% {
+        background: radial-gradient(circle at 50% 50%, rgba(255,231,18,0.42) 0%, rgba(255,231,18,0.28) 18%, rgba(255,231,18,0.14) 38%, rgba(255,231,18,0.06) 58%, transparent 84%);
+    }
+ 25% {
+        background: radial-gradient(circle at 50% 50%, rgba(174,233,56,0.42) 0%, rgba(174,233,56,0.28) 18%, rgba(174,233,56,0.14) 38%, rgba(174,233,56,0.06) 58%, transparent 84%);
+    }
+ 50% {
+        background: radial-gradient(circle at 50% 50%, rgba(103,196,255,0.42) 0%, rgba(103,196,255,0.28) 18%, rgba(103,196,255,0.14) 38%, rgba(103,196,255,0.06) 58%, transparent 84%);
+    }
+ 75% {
+        background: radial-gradient(circle at 50% 50%, rgba(220,88,121,0.42) 0%, rgba(220,88,121,0.28) 18%, rgba(220,88,121,0.14) 38%, rgba(220,88,121,0.06) 58%, transparent 84%);
+    }
+ 100% {
+        background: radial-gradient(circle at 50% 50%, rgba(255,231,18,0.42) 0%, rgba(255,231,18,0.28) 18%, rgba(255,231,18,0.14) 38%, rgba(255,231,18,0.06) 58%, transparent 84%);
+    }
+}
